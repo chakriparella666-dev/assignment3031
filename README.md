@@ -19,11 +19,11 @@ Open:
 
 - Frontend: `http://localhost:8080`
 - Backend health: `http://localhost:5000/api/health`
-- MongoDB: `mongodb://localhost:27017/assignment30`
+- MongoDB Atlas is configured through `MONGO_URI` or Jenkins `MONGO_URL`.
 
 ## Run Locally
 
-Start MongoDB locally, then run the backend:
+Add your MongoDB Atlas URL to `backend/.env`, then run the backend:
 
 ```bash
 cd backend
@@ -47,9 +47,11 @@ Backend:
 
 ```env
 PORT=5000
-MONGO_URI=mongodb://localhost:27017/assignment30
+MONGO_URI=mongodb+srv://sivachakriparella23_db_user:YOUR_DB_PASSWORD@cluster0.beiwnjp.mongodb.net/assignment30?retryWrites=true&w=majority&appName=Cluster0
 CLIENT_ORIGIN=http://localhost:5173
 ```
+
+For Jenkins/Docker, save the same Atlas URL as a Jenkins secret named `MONGO_URL`.
 
 Frontend:
 

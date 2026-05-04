@@ -13,10 +13,8 @@ services:
       context: ./backend
     container_name: assignment30-backend
     restart: unless-stopped
-    env_file:
-      - ./backend/.env.example
     environment:
-      MONGO_URI: mongodb://mongo:27017/assignment30
+      MONGO_URI: ${MONGO_URL:-mongodb://mongo:27017/assignment30}
       CLIENT_ORIGIN: http://localhost:8080
     ports:
       - "5000:5000"
